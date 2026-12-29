@@ -7,7 +7,6 @@ interface GateCheck {
   name: string;
   description: string;
   threshold?: string;
-  status: "pass" | "fail" | "na";
 }
 
 interface PhaseModule {
@@ -19,7 +18,6 @@ interface Phase {
   id: number;
   name: string;
   icon: string;
-  status: "complete" | "in-progress" | "locked";
   summary: string;
   deliverables: string[];
   gateSummary: string;
@@ -34,7 +32,6 @@ const PHASES: Phase[] = [
     id: 1,
     name: "Initiation",
     icon: "🎯",
-    status: "complete",
     summary: "Literature review, hypothesis formation, and data acquisition. Establish economic rationale and obtain clean datasets.",
     deliverables: [
       "Literature review document with 3+ academic references",
@@ -45,11 +42,11 @@ const PHASES: Phase[] = [
     ],
     gateSummary: "Clear economic rationale, data acquired and validated",
     gateChecks: [
-      { name: "Literature reviewed", description: "At least 3 academic papers reviewed and documented", status: "pass" },
-      { name: "Hypothesis documented", description: "Economic rationale for factor effectiveness documented", status: "pass" },
-      { name: "Data acquired", description: "Primary datasets obtained from approved vendors", status: "pass" },
-      { name: "Universe defined", description: "Universe, date range, and filters specified", threshold: ">500 stocks", status: "pass" },
-      { name: "Data quality check", description: "Missing data <5%, outliers handled, survivorship bias addressed", threshold: "<5% missing", status: "pass" },
+      { name: "Literature reviewed", description: "At least 3 academic papers reviewed and documented" },
+      { name: "Hypothesis documented", description: "Economic rationale for factor effectiveness documented" },
+      { name: "Data acquired", description: "Primary datasets obtained from approved vendors" },
+      { name: "Universe defined", description: "Universe, date range, and filters specified", threshold: ">500 stocks" },
+      { name: "Data quality check", description: "Missing data <5%, outliers handled, survivorship bias addressed", threshold: "<5% missing" },
     ],
     modules: [
       { file: "literature_review.py", description: "Automated reference search and summarization" },
@@ -68,7 +65,6 @@ const PHASES: Phase[] = [
     id: 2,
     name: "Research",
     icon: "🔬",
-    status: "complete",
     summary: "Factor construction, signal computation, and in-sample analysis. Build, test, and validate alpha signals.",
     deliverables: [
       "Factor construction code (signal computation)",
@@ -79,12 +75,12 @@ const PHASES: Phase[] = [
     ],
     gateSummary: "In-sample results statistically significant, t-stat > 2.0",
     gateChecks: [
-      { name: "Signals computed", description: "Factor signals built for full universe", status: "pass" },
-      { name: "Fama-MacBeth t-stat", description: "Cross-sectional regression significance", threshold: "> 2.0", status: "pass" },
-      { name: "Mean IC > 0", description: "Positive information coefficient", threshold: "IC > 0.03", status: "pass" },
-      { name: "Monotonic sorts", description: "Quintile returns monotonically increasing", status: "pass" },
-      { name: "Turnover feasible", description: "Monthly turnover within cost-feasible range", threshold: "< 30%/mo", status: "pass" },
-      { name: "Independent alpha", description: "Survives Fama-French five-factor controls", status: "pass" },
+      { name: "Signals computed", description: "Factor signals built for full universe" },
+      { name: "Fama-MacBeth t-stat", description: "Cross-sectional regression significance", threshold: "> 2.0" },
+      { name: "Mean IC > 0", description: "Positive information coefficient", threshold: "IC > 0.03" },
+      { name: "Monotonic sorts", description: "Quintile returns monotonically increasing" },
+      { name: "Turnover feasible", description: "Monthly turnover within cost-feasible range", threshold: "< 30%/mo" },
+      { name: "Independent alpha", description: "Survives Fama-French five-factor controls" },
     ],
     modules: [
       { file: "factor_builder.py", description: "Build signals from raw data" },
@@ -104,7 +100,6 @@ const PHASES: Phase[] = [
     id: 3,
     name: "Backtest",
     icon: "📊",
-    status: "complete",
     summary: "Full strategy backtest with realistic transaction costs, capacity constraints, and out-of-sample validation.",
     deliverables: [
       "Full backtest report with equity curve",
@@ -115,12 +110,12 @@ const PHASES: Phase[] = [
     ],
     gateSummary: "Net Sharpe > 1.5, OOS Sharpe > 60% of IS, MDD < 25%",
     gateChecks: [
-      { name: "In-sample Sharpe", description: "Sharpe ratio before and after costs", threshold: "> 1.5 net", status: "pass" },
-      { name: "OOS Sharpe ratio", description: "Out-of-sample Sharpe relative to in-sample", threshold: "> 60% of IS", status: "pass" },
-      { name: "Max drawdown", description: "Peak-to-trough maximum drawdown", threshold: "< 25%", status: "pass" },
-      { name: "Cost model applied", description: "Sqrt impact k=0.3, spread 5bp, SEC 0.8bp", status: "pass" },
-      { name: "Delisting adjusted", description: "Shumway delisting returns applied", status: "pass" },
-      { name: "Capacity > $50M", description: "Strategy can absorb minimum capital", threshold: "> $50M", status: "pass" },
+      { name: "In-sample Sharpe", description: "Sharpe ratio before and after costs", threshold: "> 1.5 net" },
+      { name: "OOS Sharpe ratio", description: "Out-of-sample Sharpe relative to in-sample", threshold: "> 60% of IS" },
+      { name: "Max drawdown", description: "Peak-to-trough maximum drawdown", threshold: "< 25%" },
+      { name: "Cost model applied", description: "Sqrt impact k=0.3, spread 5bp, SEC 0.8bp" },
+      { name: "Delisting adjusted", description: "Shumway delisting returns applied" },
+      { name: "Capacity > $50M", description: "Strategy can absorb minimum capital", threshold: "> $50M" },
     ],
     modules: [
       { file: "backtester.py", description: "Event-driven backtest engine" },
@@ -140,7 +135,6 @@ const PHASES: Phase[] = [
     id: 4,
     name: "Review",
     icon: "🛡️",
-    status: "complete",
     summary: "Independent audit, peer review, and compliance checks. Assign final rating and decide if strategy is production-ready.",
     deliverables: [
       "Audit scorecard (A/B/C/D rating)",
@@ -151,12 +145,12 @@ const PHASES: Phase[] = [
     ],
     gateSummary: "Rating A or B required for go-live",
     gateChecks: [
-      { name: "No look-ahead bias", description: "All signals use only past data", status: "pass" },
-      { name: "No survivorship bias", description: "Delisted stocks included with correct returns", status: "pass" },
-      { name: "Audit rating >= B", description: "Independent audit rates strategy A or B", threshold: "A or B", status: "pass" },
-      { name: "Peer reviewed", description: "Second researcher validates methodology", status: "pass" },
-      { name: "Risk limits set", description: "Position limits, sector limits, and stop-losses defined", status: "pass" },
-      { name: "Documentation complete", description: "Full strategy doc with rationale, code, and results", status: "pass" },
+      { name: "No look-ahead bias", description: "All signals use only past data" },
+      { name: "No survivorship bias", description: "Delisted stocks included with correct returns" },
+      { name: "Audit rating >= B", description: "Independent audit rates strategy A or B", threshold: "A or B" },
+      { name: "Peer reviewed", description: "Second researcher validates methodology" },
+      { name: "Risk limits set", description: "Position limits, sector limits, and stop-losses defined" },
+      { name: "Documentation complete", description: "Full strategy doc with rationale, code, and results" },
     ],
     modules: [
       { file: "audit_engine.py", description: "Automated audit checks and scoring" },
@@ -166,7 +160,7 @@ const PHASES: Phase[] = [
     ],
     metrics: [
       { label: "Min rating", value: "B" },
-      { label: "Bias checks", value: "All passed" },
+      { label: "Bias checks", value: "All required" },
       { label: "Review sign-offs", value: ">= 2" },
       { label: "Doc pages", value: ">= 10" },
     ],
@@ -175,23 +169,22 @@ const PHASES: Phase[] = [
     id: 5,
     name: "Paper Trading",
     icon: "🚀",
-    status: "complete",
-    summary: "Paper trading on Alpaca to verify live execution matches backtest expectations. All infrastructure tested and operational.",
+    summary: "Paper trade to check that execution matches backtest expectations before any capital is committed.",
     deliverables: [
-      "Alpaca paper trading results validated",
+      "Paper trading report",
       "Go-live deployment plan with capital ramp schedule",
       "Monitoring dashboard and alert configuration",
       "Kill-switch criteria documented and implemented",
-      "Automated daemon with risk controls deployed",
+      "Automated risk controls",
     ],
-    gateSummary: "Paper trading validates live behavior matches backtest",
+    gateSummary: "Paper results consistent with the backtest",
     gateChecks: [
-      { name: "Paper traded 3 months", description: "Minimum 3 months of paper trading", threshold: "3 months", status: "pass" },
-      { name: "Tracking error OK", description: "Live vs backtest tracking error within range", threshold: "< 5%", status: "pass" },
-      { name: "Infrastructure ready", description: "Execution infrastructure tested and operational", status: "pass" },
-      { name: "Kill-switch defined", description: "Automatic shutdown criteria documented", status: "pass" },
-      { name: "Capital allocated", description: "Initial capital approved and allocated", status: "pass" },
-      { name: "Monitoring live", description: "Real-time P&L and risk monitoring active", status: "pass" },
+      { name: "Paper traded 3 months", description: "Minimum 3 months of paper trading", threshold: "3 months" },
+      { name: "Tracking error OK", description: "Live vs backtest tracking error within range", threshold: "< 5%" },
+      { name: "Infrastructure ready", description: "Execution infrastructure tested and operational" },
+      { name: "Kill-switch defined", description: "Automatic shutdown criteria documented" },
+      { name: "Capital allocated", description: "Initial capital approved and allocated" },
+      { name: "Monitoring live", description: "Real-time P&L and risk monitoring active" },
     ],
     modules: [
       { file: "paper_trader.py", description: "Simulated live execution engine" },
@@ -211,32 +204,30 @@ const PHASES: Phase[] = [
     id: 6,
     name: "Live Trading",
     icon: "💰",
-    status: "complete",
-    summary: "Real-money live capital deployment. Portfolio runs on production infrastructure with automated execution and risk controls.",
+    summary: "Deploy capital with automated execution, position limits and risk controls.",
     deliverables: [
-      "Live brokerage account funded and operational",
-      "Production execution pipeline deployed",
-      "Real-money P&L tracking active",
+      "Funded brokerage account",
+      "Production execution pipeline",
+      "P&L tracking",
       "Automated rebalancing and order routing",
-      "Risk controls and position limits enforced",
+      "Risk controls and position limits",
     ],
-    gateSummary: "Live portfolio running with real capital deployed",
+    gateSummary: "Execution and risk controls verified at small size",
     gateChecks: [
-      { name: "Account funded", description: "Live brokerage account funded with real capital", status: "pass" },
-      { name: "Live execution", description: "Orders executing on live markets with real fills", status: "pass" },
-      { name: "Risk controls active", description: "Position limits, stop-losses, and drawdown controls live", status: "pass" },
-      { name: "P&L tracking", description: "Real-time P&L monitoring operational", status: "pass" },
-      { name: "Auto rebalancing", description: "Portfolio rebalancing running on schedule", status: "pass" },
+      { name: "Account funded", description: "Live brokerage account funded with real capital" },
+      { name: "Live execution", description: "Orders executing on live markets with real fills" },
+      { name: "Risk controls active", description: "Position limits, stop-losses, and drawdown controls live" },
+      { name: "P&L tracking", description: "Real-time P&L monitoring operational" },
+      { name: "Auto rebalancing", description: "Portfolio rebalancing running on schedule" },
     ],
     modules: [
-      { file: "alpaca_live.py", description: "Alpaca live trading execution" },
-      { file: "update_alpaca.py", description: "Portfolio rebalancing and order submission" },
+      { file: "live_execution.py", description: "Live order execution" },
+      { file: "rebalance.py", description: "Portfolio rebalancing and order submission" },
       { file: "kuant_daemon.py", description: "Automated trading daemon with monitoring" },
       { file: "notify.py", description: "Mobile push notification system" },
     ],
     metrics: [
-      { label: "Status", value: "Live" },
-      { label: "Execution", value: "Automated" },
+            { label: "Execution", value: "Automated" },
       { label: "Risk Mgmt", value: "Active" },
       { label: "Monitoring", value: "24/7" },
     ],
@@ -245,22 +236,21 @@ const PHASES: Phase[] = [
     id: 7,
     name: "Scale & Optimize",
     icon: "📈",
-    status: "complete",
-    summary: "Portfolio optimization, multi-strategy expansion, and continuous improvement. Cross-strategy capital allocation optimized.",
+    summary: "Allocate across strategies, attribute performance and keep reviewing signals.",
     deliverables: [
       "Multi-strategy portfolio optimization",
-      "Cross-strategy capital allocation optimized",
+      "Cross-strategy capital allocation",
       "Cloud deployment for continuous operation",
       "Performance attribution and reporting",
       "Continuous strategy monitoring and improvement",
     ],
-    gateSummary: "Scaled portfolio running, allocation optimized",
+    gateSummary: "Allocation and attribution reviewed",
     gateChecks: [
-      { name: "Multi-strategy live", description: "Multiple strategies running in production", status: "pass" },
-      { name: "Weights optimized", description: "Portfolio weights optimized for risk-adjusted returns", status: "pass" },
-      { name: "Cloud deployed", description: "System deployed to cloud for 24/7 operation", status: "pass" },
-      { name: "Attribution active", description: "Per-strategy performance attribution running", status: "pass" },
-      { name: "Continuous improvement", description: "Strategy improvement and new signal research pipeline", status: "pass" },
+      { name: "Multi-strategy live", description: "Multiple strategies running in production" },
+      { name: "Weights optimized", description: "Portfolio weights optimized for risk-adjusted returns" },
+      { name: "Cloud deployed", description: "System deployed to cloud for 24/7 operation" },
+      { name: "Attribution active", description: "Per-strategy performance attribution running" },
+      { name: "Continuous improvement", description: "Strategy improvement and new signal research pipeline" },
     ],
     modules: [
       { file: "optimize_weights.py", description: "Portfolio weight optimization engine" },
@@ -270,31 +260,12 @@ const PHASES: Phase[] = [
     ],
     metrics: [
       { label: "Strategies", value: "Multi-strategy" },
-      { label: "Optimization", value: "Sharpe-maximized" },
+      { label: "Allocation", value: "Correlation-aware" },
       { label: "Deployment", value: "Cloud" },
       { label: "Pipeline", value: "Active" },
     ],
   },
 ];
-
-/* ─── Helpers ─── */
-const STATUS_STYLE: Record<string, string> = {
-  complete: "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-400",
-  "in-progress": "bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-400",
-  locked: "bg-slate-100 text-slate-500 dark:bg-slate-700/40 dark:text-slate-400",
-};
-
-const STATUS_LABEL: Record<string, string> = {
-  complete: "Complete",
-  "in-progress": "In Progress",
-  locked: "Locked",
-};
-
-const GATE_ICON: Record<string, { icon: string; color: string }> = {
-  pass: { icon: "✓", color: "text-emerald-500" },
-  fail: { icon: "✗", color: "text-red-500" },
-  na: { icon: "—", color: "text-slate-400" },
-};
 
 /* ─── Component ─── */
 export default function SOPPage() {
@@ -309,7 +280,7 @@ export default function SOPPage() {
         <div>
           <h1 className="text-2xl font-bold">SOP Pipeline</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            Quantitative Strategy Development — Phase 1 through 7
+            A seven-phase template for taking a strategy from idea to deployment. It lists the criteria at each gate, not results.
           </p>
         </div>
 
@@ -341,10 +312,6 @@ export default function SOPPage() {
                     {/* Name */}
                     <h3 className="text-sm font-bold mb-1">{phase.name}</h3>
 
-                    {/* Status badge */}
-                    <span className={`inline-block text-[10px] font-semibold px-2 py-0.5 rounded-full mb-2 ${STATUS_STYLE[phase.status]}`}>
-                      {STATUS_LABEL[phase.status]}
-                    </span>
 
                     {/* Deliverables (short) */}
                     <ul className="text-[10px] text-slate-500 dark:text-slate-400 space-y-0.5 mb-2">
@@ -384,7 +351,6 @@ export default function SOPPage() {
         {/* ═══ Phase Detail Panel ═══ */}
         {expandedPhase !== null && (() => {
           const phase = PHASES.find(p => p.id === expandedPhase)!;
-          const passCount = phase.gateChecks.filter(g => g.status === "pass").length;
           const totalCount = phase.gateChecks.length;
           return (
             <div className="bg-white dark:bg-slate-800 rounded-xl border-2 border-indigo-500/30 dark:border-indigo-400/30 p-6 space-y-5 animate-in">
@@ -408,22 +374,13 @@ export default function SOPPage() {
                 <div className="lg:col-span-2 space-y-3">
                   <div className="flex items-center justify-between">
                     <h3 className="text-sm font-bold">Gate Checks</h3>
-                    <span className="text-xs text-slate-400">{passCount}/{totalCount} passed</span>
-                  </div>
-                  {/* Progress bar */}
-                  <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-2 overflow-hidden">
-                    <div
-                      className={`h-full rounded-full transition-all duration-500 ${passCount === totalCount ? "bg-emerald-500" : "bg-indigo-500"}`}
-                      style={{ width: `${(passCount / totalCount) * 100}%` }}
-                    />
+                    <span className="text-xs text-slate-400">{totalCount} criteria</span>
                   </div>
                   <div className="space-y-2">
                     {phase.gateChecks.map(g => (
                       <div key={g.name}
                         className="flex items-start gap-3 p-2.5 rounded-lg bg-slate-50 dark:bg-slate-700/30">
-                        <span className={`text-sm font-bold mt-0.5 ${GATE_ICON[g.status].color}`}>
-                          {GATE_ICON[g.status].icon}
-                        </span>
+                        <span className="text-sm mt-0.5 text-slate-400">&#9633;</span>
                         <div className="flex-1 min-w-0">
                           <div className="text-sm font-medium">{g.name}</div>
                           <div className="text-[11px] text-slate-500 dark:text-slate-400">{g.description}</div>
@@ -486,8 +443,7 @@ export default function SOPPage() {
 
         {/* ═══ Pipeline Summary Footer ═══ */}
         <div className="bg-slate-100 dark:bg-slate-800/50 rounded-xl p-4 flex flex-wrap gap-6 text-xs text-slate-500">
-          <span>Phases 1-7: Complete</span>
-          <span>All gates passed — Live trading operational</span>
+          <span>Process template. No strategy status is reported on this page.</span>
           <span>Total Gate Checks: {PHASES.reduce((a, p) => a + p.gateChecks.length, 0)}</span>
           <span>Total Modules: {PHASES.reduce((a, p) => a + p.modules.length, 0)}</span>
           <span>SOP Version: 2.0</span>
