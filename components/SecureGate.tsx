@@ -15,7 +15,7 @@
  * public API at all. There was no secret behind the gate.
  *
  * So the gate is gone rather than re-implemented. Anything that genuinely needs
- * authorisation belongs behind the API's JWT check on the server, where the
+ * authorisation belongs behind the API's token check on the server, where the
  * credential is never shipped to the client -- kuant-api already has that in
  * api/routers/auth.py, and the pages that carry real data use it.
  *
