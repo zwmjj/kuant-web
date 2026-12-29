@@ -8,7 +8,6 @@ interface Strategy {
   name: string;
   rating: string;
   sharpe: number;
-  oos: number;
   mdd: number;
   market: string;
 }
@@ -101,7 +100,7 @@ export default function DashboardPage() {
           bestSharpe: (raw.best_sharpe as number) || 0,
           topStrategies: ((raw.top_us as Array<Record<string, unknown>>) || []).map((s) => ({
             name: String(s.name || ""), rating: String(s.rating || "?"),
-            sharpe: Number(s.sharpe || 0), oos: Number(s.oos || 0),
+            sharpe: Number(s.sharpe || 0),
             mdd: Number(s.mdd || 0), market: "US",
           })),
           factorHeatmap: ((raw.factor_heatmap as Array<Record<string, unknown>>) || []).map((f) => ({
@@ -207,7 +206,6 @@ export default function DashboardPage() {
                   <th className="pb-2 text-left">Strategy</th>
                   <th className="pb-2 text-center">Rating</th>
                   <th className="pb-2 text-right">Sharpe</th>
-                  <th className="pb-2 text-right">OOS</th>
                   <th className="pb-2 text-right">MDD</th>
                 </tr>
               </thead>
@@ -222,12 +220,14 @@ export default function DashboardPage() {
                       </span>
                     </td>
                     <td className="py-1.5 text-right font-mono text-emerald-600 dark:text-emerald-400">{s.sharpe.toFixed(2)}</td>
-                    <td className="py-1.5 text-right font-mono text-slate-500">{s.oos.toFixed(2)}</td>
                     <td className="py-1.5 text-right font-mono text-red-500">{(s.mdd * 100).toFixed(1)}%</td>
                   </tr>
                 ))}
               </tbody>
             </table>
+            <p className="mt-3 text-[10px] text-slate-400">
+              Summary figures only. Not reproducible from the public repositories.
+            </p>
           </div>
 
           {/* Factor Heatmap */}
