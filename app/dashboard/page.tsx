@@ -123,15 +123,15 @@ export default function DashboardPage() {
         setData(mapped);
         setLoaded(true);
       })
-      .catch(() => setLoaded(true)); // fall back to hardcoded data
+      .catch(() => setLoaded(false)); // keep the empty state
   }, [router]);
 
   const d = data;
 
   /* ─── Hero stats ─── */
   const heroStats = [
-    { label: "Total Factors", value: d.totalFactors, trend: "+3 this quarter", trendUp: true },
-    { label: "Total Strategies", value: d.totalStrategies, trend: "active", trendUp: true },
+    { label: "Total Factors", value: d.totalFactors, trend: "in library", trendUp: true },
+    { label: "Total Strategies", value: d.totalStrategies, trend: "in library", trendUp: true },
     { label: "Research Studies", value: d.researchStudies, trend: `${d.researchStudies}/${d.researchTotal} complete`, trendUp: true },
     { label: "Markets", value: d.markets.join(" / "), trend: "multi-region", trendUp: true },
     { label: "Audit Pass Rate", value: `${d.auditPassRate}%`, trend: "A+B rated", trendUp: d.auditPassRate >= 70 },
@@ -145,36 +145,10 @@ export default function DashboardPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold">Command Center</h1>
-            <p className="text-sm text-slate-500 dark:text-slate-400">Kuant Research Platform — Real-time overview</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="relative flex h-2.5 w-2.5"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" /></span>
-            <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">Phase 7 — Live Trading Operational</span>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Kuant Research Platform — research summary</p>
           </div>
         </div>
 
-        {/* Phase Progress */}
-        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
-          <div className="flex items-center gap-1">
-            {[
-              { phase: "1", label: "Research", done: true },
-              { phase: "2", label: "Factors", done: true },
-              { phase: "3", label: "Backtest", done: true },
-              { phase: "4", label: "Audit", done: true },
-              { phase: "5", label: "Paper", done: true },
-              { phase: "6", label: "Live", done: true },
-              { phase: "7", label: "Scale", done: true },
-            ].map((p, i) => (
-              <div key={p.phase} className="flex items-center gap-1 flex-1">
-                <div className={`flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold shrink-0 ${
-                  p.done ? "bg-emerald-500 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-400"
-                }`}>{p.done ? "✓" : p.phase}</div>
-                <span className={`text-[10px] font-medium truncate ${p.done ? "text-emerald-600 dark:text-emerald-400" : "text-slate-400"}`}>{p.label}</span>
-                {i < 6 && <div className={`flex-1 h-0.5 mx-1 rounded ${p.done ? "bg-emerald-400" : "bg-slate-200 dark:bg-slate-700"}`} />}
-              </div>
-            ))}
-          </div>
-        </div>
 
         {/* ═══ 1. Hero Stats Row ═══ */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -283,10 +257,10 @@ export default function DashboardPage() {
             <div className="w-full bg-slate-200 dark:bg-slate-700 rounded-full h-3 overflow-hidden">
               <div
                 className="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 rounded-full transition-all duration-700"
-                style={{ width: `${(d.researchStudies / d.researchTotal) * 100}%` }}
+                style={{ width: `${d.researchTotal > 0 ? (d.researchStudies / d.researchTotal) * 100 : 0}%` }}
               />
             </div>
-            <div className="text-right text-[10px] text-emerald-500 mt-1">{Math.round((d.researchStudies / d.researchTotal) * 100)}% done</div>
+            <div className="text-right text-[10px] text-emerald-500 mt-1">{d.researchTotal > 0 ? Math.round((d.researchStudies / d.researchTotal) * 100) : 0}% done</div>
           </div>
 
           {/* Cost Model */}
@@ -335,7 +309,7 @@ export default function DashboardPage() {
             <span>Data: {d.dataFreshness}</span>
             <span>Delisting: 8,446 Shumway-adjusted returns</span>
             <span>ADV: CRSP real monthly volume</span>
-            <span className={loaded ? "text-emerald-500" : "text-amber-400"}>{loaded ? "Live" : "Cached"}</span>
+            <span className={loaded ? "text-emerald-500" : "text-amber-400"}>{loaded ? "API connected" : "Waiting for API"}</span>
           </div>
         </div>
       </div>
