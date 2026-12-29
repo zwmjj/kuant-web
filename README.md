@@ -27,8 +27,8 @@ complete quant research platform. Total ~55,000 LOC, MIT licensed.
 | [`alt-data-research`](https://github.com/zwmjj/alt-data-research) | SEC NLP + 13F alt-data alpha — combined ICIR 0.80 in-sample; component signs fitted on the same sample, so the t-stat is not a significance test | ~2.5k |
 | [`kuant-research`](https://github.com/zwmjj/kuant-research) | 14 reproducible empirical studies with committed expected outputs | ~3k |
 | [`kuant-core`](https://github.com/zwmjj/kuant-core) | Production quant research library — 28+ factors, walk-forward CV, 5 cost models, US + CN A-share | ~20k |
-| [`kuant-strategies`](https://github.com/zwmjj/kuant-strategies) | 25+ strategies built on kuant-core: momentum, mean-rev, crypto, options, ML, alt-data | ~17k |
-| [`kuant-api`](https://github.com/zwmjj/kuant-api) | FastAPI research backend — 20 routers, Monaco IDE, WebSocket, JWT auth | ~5k |
+| [`kuant-strategies`](https://github.com/zwmjj/kuant-strategies) | 24 modules built on kuant-core: momentum, mean-rev, crypto, options, ML, alt-data | ~17k |
+| [`kuant-api`](https://github.com/zwmjj/kuant-api) | FastAPI research backend — 16 routers, Monaco IDE backend, HMAC token auth | ~5k |
 | **`kuant-web`** (this repo) | Next.js 16 + Tailwind + Recharts dashboard — 20 panels | ~7k |
 
 ## Panels (20)
@@ -36,7 +36,7 @@ complete quant research platform. Total ~55,000 LOC, MIT licensed.
 | Panel | Role |
 |---|---|
 | `/dashboard`  | Home overview — portfolio equity, latest strategy runs, risk gauges |
-| `/login`      | JWT auth against `kuant-api` |
+| `/login`      | Token auth against `kuant-api` |
 | `/strategies` | Strategy library — 25+ strategies with backtest summaries |
 | `/factors`    | Factor catalogue with IC/ICIR and correlation heatmap |
 | `/factor`     | Single-factor deep dive (tear sheet, quantile sort, rolling IC) |
@@ -56,8 +56,9 @@ complete quant research platform. Total ~55,000 LOC, MIT licensed.
 | `/docs`       | In-app API docs |
 
 All panels talk to the [`kuant-api`](https://github.com/zwmjj/kuant-api)
-FastAPI backend via `lib/api.ts`. No data is hardcoded — everything
-is fetched at runtime.
+FastAPI backend via `lib/api.ts`. Data is
+fetched at runtime except where the table above says it is generated or
+simulated (`/monitor`, `/agents`, `/risk`).
 
 ## Quickstart
 
@@ -88,7 +89,7 @@ Everything else is derived at runtime from the API responses.
 - **Recharts** (all plots — equity curves, IC time series, drawdown,
   factor correlation heatmaps)
 - **Monaco Editor** (the /ide panel's code editor)
-- **axios** (API client with JWT interceptor)
+- **axios** (API client with token interceptor)
 
 ## Project layout
 
@@ -119,7 +120,7 @@ kuant-web/
 │   └── page.tsx                  # "/" landing
 ├── components/                   # NavShell, KpiGrid, chart wrappers, tables
 ├── lib/
-│   └── api.ts                    # axios client with JWT interceptor
+│   └── api.ts                    # axios client with token interceptor
 ├── public/                       # static assets
 ├── next.config.ts                # rewrites /api/* → backend
 ├── package.json
@@ -132,7 +133,7 @@ kuant-web/
 
 This repo **never** contains:
 - API keys or backend URLs (the only URL lives in `.env.local`)
-- JWT tokens (only read from `localStorage` at runtime)
+- Auth tokens (only read from `localStorage` at runtime)
 - Vercel / deployment-specific IDs (`.vercel/` is gitignored)
 - `node_modules` or build output (`.next/` is gitignored)
 
